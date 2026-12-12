@@ -8,3 +8,6 @@ v3:
     fixed bug with very large rooms not working (math problem with level data size)
     tile changing now happens as late in the door transition as possible, right before
         game state changes back to main gameplay
+        
+v4:
+    start B L R: warp back inbounds (position recorded when using a door. not tested on elevators)

@@ -1,3 +1,14 @@
+    !backupx    =   $0b1c
+    !backupy    =   $0b1e
+
+
+
+org $828b71
+    jsr warphijack
+    nop
+
+
+
 org $82e767
 hijack: {
     jsr slopulator
@@ -6,6 +17,31 @@ hijack: {
 }
 
 org $82f800
+warphijack: {
+    phb
+    
+    phk
+    plb
+    
+    
+    lda $8b
+         ;L     R      B     st          ;if button combo then
+    cmp #($0020|$0010|$8000|$1000)
+    bne +
+    
+    lda !backupx                        ;restore samus x backup
+    sta $0af6
+    
+    lda !backupy                        ;restore samus y backup
+    sta $0afa
+    +
+    
+    plb
+    JSL $8485B4                         ;the thing we overwrote
+    rts
+}
+
+
 slopulator: {
     sta $0998                   ;the thing we overwrote
     
@@ -44,6 +80,15 @@ slopulator: {
     ply
     
     rep #$30
+    
+    phk
+    plb
+    
+    lda $0af6
+    sta !backupx        ;back up samus x
+    
+    lda $0afa
+    sta !backupy        ;back up samus y
     
     rts
     
