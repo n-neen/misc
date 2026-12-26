@@ -1,6 +1,8 @@
 original concept by kyzentun
 development by neen
 
+Actually Tested by neen and The_Tonic_Booth
+
 every other frame, a block will spawn in a random location in the room, from among the types:
 
 normal spike
